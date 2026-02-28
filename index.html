@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>LENTERA AI Edukasi</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f6fa;
+  padding: 30px;
+}
+
+.container {
+  background: white;
+  max-width: 700px;
+  margin: auto;
+  padding: 25px;
+  border-radius: 8px;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+textarea, input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+button {
+  padding: 10px 15px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.result {
+  margin-top: 20px;
+  background: #eef2ff;
+  padding: 15px;
+  border-radius: 6px;
+}
+
+.safe {
+  color: green;
+  font-weight: bold;
+}
+
+.warning {
+  color: red;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>LENTERA AI Edukasi</h2>
+  <p>Asisten pembelajaran berbasis etika dan literasi digital</p>
+
+  <label>Masukkan informasi / pernyataan:</label>
+  <textarea id="claim" placeholder="Tulis informasi atau klaim di sini..."></textarea>
+
+  <label>Masukkan sumber (opsional):</label>
+  <input id="source" placeholder="Contoh: kemdikbud.go.id">
+
+  <button onclick="checkInfo()">Proses</button>
+
+  <div id="output" class="result"></div>
+</div>
+
+<script>
+const trustedSources = [
+  "who.int",
+  "kemdikbud.go.id",
+  "kominfo.go.id",
+  "unicef.org",
+  "britannica.com",
+  "nature.com",
+  "kompas.com",
+  "detik.com",
+  "halodoc.com",
+  "alodokter.com",
+  "kemenkes.go.id",
+  "nationalgeographic.com",
+  "kemendikdasmen.go.id",
+  "cnn.com",
+  "bbc.com",
+  "kemendiktisaintek.go.id",
+  "tirto.id",
+  "ugm.ac.id",
+  "cnbcindonesia.com",
+  "kemenlh.go.id",
+  "wwf.id",
+  "kemenkeu.go.id",
+  "esaunggul.ac.id",
+  "hellosehat.com",
+  "telkomuniversity.ac.id",
+  "klikdokter.com",
+  "perpusnas.go.id",
+  "katadata.co.id",
+  "sciencedirect.com",
+  "scholar.google.com"
+];
+
+function checkInfo() {
+  const claim = document.getElementById("claim").value;
+  const source = document.getElementById("source").value.toLowerCase();
+  const out = document.getElementById("output");
+
+  let sourceStatus = "Tidak ada sumber yang diberikan";
+  let sourceClass = "warning";
+
+  if (source) {
+    if (trustedSources.some(s => source.includes(s))) {
+      sourceStatus = "Sumber teridentifikasi sebagai tepercaya";
+      sourceClass = "safe";
+    } else {
+      sourceStatus = "Sumber belum terverifikasi sebagai tepercaya";
+      sourceClass = "warning";
+    }
+  }
+
+  out.innerHTML = `
+    <b>Analisis LENTERA AI</b>
+    <ul>
+      <li>Jenis input: Informasi / klaim</li>
+      <li>Status sumber: <span class="${sourceClass}">${sourceStatus}</span></li>
+      <li>Rekomendasi: Lakukan verifikasi silang ke minimal dua sumber independen</li>
+    </ul>
+    <em>Catatan Etika: AI mendukung literasi digital dan berpikir kritis,
+    bukan penentu kebenaran mutlak.</em>
+  `;
+}
+</script>
+
+</body>
+</html>
